@@ -106,13 +106,13 @@ function doPost(e) {
 
     // 2. Validate required and optional fields
     var fullName = sanitizeString(payload.fullName);
-    var phoneNumber = sanitizeString(payload.phoneNumber);
+    var phoneNumber = sanitizeString(payload.phone);
     var location = sanitizeString(payload.location);
-    var salesExperience = sanitizeString(payload.salesExperience);
+    var salesExperience = sanitizeString(payload.experience);
     var targetCustomers = sanitizeString(payload.targetCustomers);
-    var preferredArrangement = sanitizeString(payload.preferredArrangement);
+    var preferredArrangement = sanitizeString(payload.salesArrangement);
     var weeklyAvailability = sanitizeString(payload.weeklyAvailability);
-    var preferredSchedule = sanitizeString(payload.preferredSchedule);
+    var preferredSchedule = sanitizeString(payload.preferredTime);
     var consent = payload.consent === true;
     var submissionToken = sanitizeString(payload.submissionToken);
 

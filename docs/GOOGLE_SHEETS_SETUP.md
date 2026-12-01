@@ -59,14 +59,19 @@ Follow these steps to connect the UBAX Sales Network application form to your Go
 
 ## 4. Connect the Frontend to the Backend
 
-1. In the root of the web project, create a `.env` file (or configure environment variables in your hosting provider / AI Studio Secrets):
+1. Configure your deployed Google Apps Script Web App URL (`/exec`) using either option:
+   - **Option A (Recommended — `.env` / Secrets)**:
+     ```env
+     VITE_APPS_SCRIPT_URL="https://script.google.com/macros/s/YOUR_DEPLOYED_SCRIPT_ID/exec"
+     ```
+   - **Option B (Direct Config)**: Open `src/config/appsScript.ts` and replace `[PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE]` with your deployed `/exec` URL.
 
-```env
-VITE_APPS_SCRIPT_URL="https://script.google.com/macros/s/YOUR_DEPLOYED_SCRIPT_ID/exec"
-```
-
-2. Restart or rebuild the frontend (`npm run build` for production, or restart the dev server for local development) so Vite picks up `VITE_APPS_SCRIPT_URL`.
-3. Never commit your private deployment details or secrets into source control if restricted, and never add Google Sheets API keys or service account keys to frontend code.
+2. Restart or rebuild the frontend (`npm run build` for production, or restart the dev server for local development) so Vite picks up the endpoint.
+3. **Browser CORS & Verification**:
+   - The frontend sends the JSON payload via `POST` with `Content-Type: text/plain;charset=utf-8` so the browser skips the `OPTIONS` CORS preflight (which Google Apps Script does not support) while still passing JSON to `e.postData.contents` and reading the verified `ContentService` JSON response.
+   - If your deployment returns an HTML login/error page or triggers a CORS error, verify that **Who has access** is set to **Anyone** and `doPost` returns `ContentService.createTextOutput(JSON.stringify(...)).setMimeType(ContentService.MimeType.JSON)`.
+   - The app never falls back silently to claiming success on an unverified (`opaque` / `no-cors`) response.
+4. Never commit private secrets into source control, and never add Google Sheets API keys or service account keys to frontend code.
 
 ---
 

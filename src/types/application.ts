@@ -55,17 +55,20 @@ export type FormFieldName =
 
 export type FormErrors = Partial<Record<FormFieldName, string>>;
 
+/**
+ * Payload sent as JSON via POST to the Google Apps Script backend.
+ * Core applicant fields match the required backend field names exactly.
+ */
 export interface ApplicationSubmissionPayload {
   fullName: string;
-  phoneNumber: string;
+  phone: string;
   location: string;
-  salesExperience: string;
+  experience: string;
   targetCustomers: string;
-  preferredArrangement: SalesArrangement;
+  salesArrangement: SalesArrangement;
   weeklyAvailability: WeeklyAvailability;
-  preferredSchedule: string;
+  preferredTime: string;
   languages: CommunicationLanguage[];
-  languagesCsv: string;
   consent: boolean;
   website: string;
   formLoadedAt: number;
@@ -75,13 +78,19 @@ export interface ApplicationSubmissionPayload {
 
 export interface SubmissionSuccessResult {
   ok: true;
-  applicationId: string;
+  applicationId?: string;
   message: string;
 }
 
 export interface SubmissionErrorResult {
   ok: false;
-  code: 'NOT_CONFIGURED' | 'VALIDATION_ERROR' | 'SPAM_REJECTED' | 'NETWORK_ERROR' | 'SERVER_ERROR';
+  code:
+    | 'NOT_CONFIGURED'
+    | 'VALIDATION_ERROR'
+    | 'SPAM_REJECTED'
+    | 'CORS_OR_NETWORK_ERROR'
+    | 'UNVERIFIED_OPAQUE'
+    | 'SERVER_ERROR';
   error: string;
 }
 

@@ -36,7 +36,7 @@ export function ApplicationForm({ fullNameInputRef }: ApplicationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
-    applicationId: string;
+    applicationId?: string;
     message: string;
   } | null>(null);
 
